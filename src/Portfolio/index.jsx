@@ -19,13 +19,16 @@ import { RESUME_FILENAME, RESUME_URL } from "../resume"
 const SKILLS = [
   "React",
   "React Native",
+  "Next.js",
   "Node.js",
   "TypeScript",
   "MongoDB",
-  "Next.js",
-  "IoT",
+  "Docker",
   "APIs REST",
-  "IA (OpenAI, n8n)"
+  "IoT",
+  "LLMs (OpenAI, Claude)",
+  "Agentes de IA",
+  "n8n"
 ]
 
 const COMPANIES = [
@@ -76,7 +79,7 @@ const HIGHLIGHTS = [
   {
     icon: <FaRobot />,
     title: "Agentes de IA",
-    text: "Agentes com n8n + OpenAI na Redgtech: -30% no tempo de espera."
+    text: "Agentes com LLMs (OpenAI) na Redgtech, orquestrados no n8n: -30% no tempo de espera."
   },
   {
     icon: <FaUsers />,
@@ -290,7 +293,7 @@ export default function Portfolio() {
               </S.FloatingChip>
               <S.FloatingChip $pos="bottom">
                 <strong>IA aplicada</strong>
-                <span>n8n + OpenAI</span>
+                <span>LLMs · agentes de IA</span>
               </S.FloatingChip>
             </S.HeroVisual>
           </S.HeroSplit>
@@ -349,7 +352,8 @@ export default function Portfolio() {
                 Também desenvolvi o ecossistema IoT da Redgtech (app, APIs e
                 painel web), o Hub de gestão da Prodgius e atuei em projetos
                 para o Banco Original. Concluí a pós em IA nos Negócios
-                (Unifacs, 360 h) e construo agentes de IA com n8n e OpenAI.
+                (Unifacs, 360 h) e construo agentes de IA com LLMs (OpenAI e
+                Claude).
               </S.AboutText>
 
               <S.Timeline>
