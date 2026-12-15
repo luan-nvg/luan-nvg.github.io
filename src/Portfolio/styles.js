@@ -535,6 +535,94 @@ export const AboutText = styled.p`
   color: ${colors.muted};
 `
 
+export const Timeline = styled.ol`
+  position: relative;
+  margin: 1.75rem 0 0;
+  padding: 0 0 0 1.5rem;
+  list-style: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0.45rem;
+    bottom: 0.45rem;
+    left: 0.3rem;
+    width: 2px;
+    border-radius: 2px;
+    background: ${gradient.accent};
+    opacity: 0.5;
+  }
+`
+
+export const TimelineItem = styled.li`
+  position: relative;
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.7rem 0;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 1.05rem;
+    left: calc(-1.5rem + 0.3rem - 4px);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: ${colors.bg};
+    border: 2px solid ${colors.accent};
+  }
+
+  &:first-child::before {
+    background: ${colors.accent};
+    box-shadow: 0 0 0 4px ${colors.accentLight};
+  }
+
+  & + & {
+    border-top: 1px solid ${colors.border};
+  }
+
+  @media (max-width: 520px) {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+`
+
+export const TimelinePeriod = styled.span`
+  padding-top: 0.15rem;
+  font-family: ${fonts.display};
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: ${colors.cyan};
+  white-space: nowrap;
+`
+
+export const TimelineCompany = styled.strong`
+  display: block;
+  font-family: ${fonts.display};
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: ${colors.dark};
+`
+
+export const TimelineEmployer = styled.span`
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid ${colors.border};
+  background: ${colors.tint};
+  font-family: ${fonts.body};
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: ${colors.muted};
+  vertical-align: 2px;
+`
+
+export const TimelineRole = styled.span`
+  font-size: 0.88rem;
+  color: ${colors.muted};
+`
+
 export const SkillList = styled.div`
   display: flex;
   flex-wrap: wrap;

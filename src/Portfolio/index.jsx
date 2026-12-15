@@ -38,6 +38,28 @@ const COMPANIES = [
   "Banco Original"
 ]
 
+const CAREER = [
+  {
+    period: "2025 – hoje",
+    company: "Magalu",
+    employer: "Tecla T",
+    role: "Desenvolvedor Full Stack Sênior · Next.js"
+  },
+  {
+    period: "2022 – 2025",
+    company: "Intelbras",
+    employer: "Citeb",
+    role: "Desenvolvedor Front-end Sênior · React"
+  },
+  {
+    period: "2020 – 2022",
+    company: "Banco do Brasil",
+    employer: "Capgemini",
+    role: "Desenvolvedor Front-end Sênior · React Native e React"
+  },
+  { period: "2017 – 2020", company: "MoneyPag", role: "Desenvolvedor Full Stack Sênior · Node.js" }
+]
+
 const STATS = [
   { value: "10+", label: "anos construindo produtos" },
   { value: "20,3 mi", label: "usuários no app do BB (fim de 2021)" },
@@ -78,7 +100,7 @@ const PROJECTS = [
     title: "Banco do Brasil",
     tag: "Banco · React Native",
     description:
-      "Front-end Sênior via Capgemini: fluxo de boletos DDA no app (React Native), com 20,3 mi de usuários no fim de 2021, e cartões corporativos no Internet Banking (React, Jest).",
+      "Front-end Sênior pela Capgemini: fluxo de boletos DDA no app (React Native), com 20,3 mi de usuários no fim de 2021, e cartões corporativos no Internet Banking (React, Jest).",
     metrics: ["20,3 mi de usuários no app"],
     link: "/project/9",
     imageUrl:
@@ -318,19 +340,37 @@ export default function Portfolio() {
           <S.AboutGrid>
             <S.AboutBody {...reveal} transition={{ duration: 0.5 }}>
               <S.AboutText>
-                Trabalho há mais de 10 anos com React, React Native, Node.js e
-                MongoDB. Atualmente atuo no e-commerce da Magazine Luiza, com
-                Next.js, performance, acessibilidade e SEO. Já integrei squads
-                em projetos para Banco do Brasil, Banco Original e MoneyPag. Na
-                Redgtech Automação, desenvolvi o ecossistema IoT — app mobile,
-                APIs e painel web. Na Prodgius, desenvolvi o Hub de estoque, PDV
-                e gestão operacional, com foco em arquitetura front-end, APIs e
-                experiência mobile-first.
+                Sou Desenvolvedor Full Stack Sênior há 10 anos, com foco em
+                React, React Native, Node.js e MongoDB. Construo produtos web,
+                mobile e IoT — de e-commerce de grande porte a apps financeiros
+                usados por milhões de pessoas.
               </S.AboutText>
               <S.AboutText>
-                Concluí a pós-graduação em IA nos Negócios (Unifacs, 360 h) e
-                construo agentes de IA com n8n e OpenAI.
+                Também desenvolvi o ecossistema IoT da Redgtech (app, APIs e
+                painel web), o Hub de gestão da Prodgius e atuei em projetos
+                para o Banco Original. Concluí a pós em IA nos Negócios
+                (Unifacs, 360 h) e construo agentes de IA com n8n e OpenAI.
               </S.AboutText>
+
+              <S.Timeline>
+                {CAREER.map((job) => (
+                  <S.TimelineItem key={job.company}>
+                    <S.TimelinePeriod>{job.period}</S.TimelinePeriod>
+                    <div>
+                      <S.TimelineCompany>
+                        {job.company}
+                        {job.employer && (
+                          <S.TimelineEmployer title={`Contratado pela ${job.employer}`}>
+                            {job.employer}
+                          </S.TimelineEmployer>
+                        )}
+                      </S.TimelineCompany>
+                      <S.TimelineRole>{job.role}</S.TimelineRole>
+                    </div>
+                  </S.TimelineItem>
+                ))}
+              </S.Timeline>
+
               <S.SkillList>
                 {SKILLS.map((skill) => (
                   <S.SkillChip key={skill}>{skill}</S.SkillChip>
