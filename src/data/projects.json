@@ -1,8 +1,93 @@
 [
   {
+    "id": 7,
+    "title": "Magazine Luiza · E-commerce",
+    "description": "Atuo no e-commerce da Magazine Luiza (Tecla T/Magalu), com foco em performance, acessibilidade e SEO em Next.js. Entre as entregas, participei do desenvolvimento de um gerador de templates de componentes que ajudou o time a publicar páginas dinâmicas com mais agilidade — impactando mais de 500 telas. Também contribuo com componentes de marketplace e filtros de busca por produto, priorizando escalabilidade e performance nas funcionalidades críticas da plataforma.",
+    "images": [
+      "/magalu-site-home.png",
+      "/magalu-site-home-live.png",
+      "/magalu-site-product.png"
+    ],
+    "videos": [],
+    "links": {
+      "website": "https://www.magazineluiza.com.br/"
+    },
+    "challenge": "Publicar páginas dinâmicas com agilidade num e-commerce de grande porte, sem abrir mão de performance, acessibilidade e SEO.",
+    "actions": [
+      "Participei do desenvolvimento de um gerador de templates de componentes para páginas dinâmicas.",
+      "Contribuo com componentes de marketplace e filtros de busca por produto.",
+      "Trabalho em performance, acessibilidade e SEO com Next.js."
+    ],
+    "results": [
+      "Mais de 500 telas impactadas pelo gerador de templates.",
+      "Publicação de páginas mais ágil para o time."
+    ],
+    "stack": [
+      "Next.js",
+      "React"
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Banco do Brasil",
+    "description": "Atuei como Front-end Sênior no Banco do Brasil, via Capgemini (dez/2020–set/2022). Trabalhei no fluxo de boletos DDA do app (React Native), que tinha 20,3 milhões de usuários no fim de 2021, e nos cartões corporativos do Internet Banking (React, Jest).",
+    "images": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/16/d5/18/16d518b2-f713-cc1b-4eb4-92b6c8ae829e/10_23_26_BB_PRINCIPAL_iOS69_02.png/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d7/36/84/d73684cd-2342-9949-73d4-b2cba5564d85/10_23_26_BB_PRINCIPAL_iOS69_03.png/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/3a/8b/34/3a8b34ae-c2ea-4b6b-1a60-0e20aba2bb5a/10_23_26_BB_PRINCIPAL_iOS69_04.png/392x696bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/78/bc/9e/78bc9ee7-22ae-9179-449f-39fe2976d16b/10_23_26_BB_PRINCIPAL_iOS69_05.png/392x696bb.jpg"
+    ],
+    "videos": [],
+    "links": {
+      "appleStore": "https://apps.apple.com/br/app/bb-banco-cart%C3%A3o-cr%C3%A9dito/id330984271"
+    },
+    "challenge": "Entregar fluxos financeiros num app usado por milhões de clientes e no Internet Banking de empresas.",
+    "actions": [
+      "Desenvolvi o fluxo de boletos DDA no app em React Native.",
+      "Trabalhei nos cartões corporativos do Internet Banking em React, com testes em Jest."
+    ],
+    "results": [
+      "Fluxo DDA no app que tinha 20,3 mi de usuários no fim de 2021."
+    ],
+    "stack": [
+      "React Native",
+      "React",
+      "Jest"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Intelbras",
+    "description": "Atuei no desenvolvimento da interface web embarcada para controle de roteadores Intelbras — distribuição de banda, Wi-Fi e conectividade —, presente em 1.335 dispositivos. Também trabalhei no design system do Zeus OS, que reduziu em 40% o tempo de criação de novos projetos.",
+    "images": [
+      "https://i.ytimg.com/vi/vQiBfxDbWVI/maxresdefault.jpg",
+      "/intelbras1.png",
+      "/intelbras2.png",
+      "/intelbras3.png"
+    ],
+    "videos": [
+      "https://www.youtube.com/watch?v=vQiBfxDbWVI",
+      "https://www.youtube.com/watch?v=A3gUETqQGrw"
+    ],
+    "links": {
+      "website": "https://www.intelbras.com/pt-br",
+      "playStore": null,
+      "appleStore": null
+    },
+    "challenge": "Dar controle de banda, Wi-Fi e conectividade numa interface embarcada nos roteadores e acelerar a criação de novos projetos.",
+    "actions": [
+      "Desenvolvi telas da interface web embarcada dos roteadores.",
+      "Trabalhei no design system do Zeus OS."
+    ],
+    "results": [
+      "Interface presente em 1.335 dispositivos.",
+      "-40% no tempo de criação de novos projetos com o design system."
+    ]
+  },
+  {
     "id": 1,
     "title": "Redgtech Automação",
-    "description": "Desenvolvi um aplicativo híbrido (Android/iOS) com React Native para controlar placas de automação em prédios residenciais e comerciais — lâmpadas, portões, níveis de água e outros dispositivos. Também criei o painel web para configurar e monitorar tudo de forma intuitiva.",
+    "description": "Desenvolvi um aplicativo híbrido (Android/iOS) com React Native para controlar placas de automação em prédios residenciais e comerciais — lâmpadas, portões, níveis de água e outros dispositivos —, hoje com cerca de 2.600 usuários. Também criei o painel web para configurar e monitorar tudo e agentes de IA com n8n + OpenAI, que reduziram em 30% o tempo de espera.",
     "images": [
       "https://redgtech.com.br/wp-content/uploads/2020/04/IMG_5825.png",
       "https://redgtech.com.br/wp-content/uploads/2020/03/WhatsApp-Image-2023-02-18-at-07.41.59.jpeg",
@@ -20,27 +105,54 @@
       "website": "https://redgtech.com.br",
       "playStore": "https://play.google.com/store/apps/details?id=com.redgtech&hl=pt_BR",
       "appleStore": "https://apps.apple.com/br/app/redgtech-automa%C3%A7%C3%A3o/id1565631105"
-    }
+    },
+    "challenge": "Controlar placas de automação em prédios residenciais e comerciais de forma simples, pelo celular e pela web.",
+    "actions": [
+      "Desenvolvi o app híbrido (Android/iOS) em React Native.",
+      "Criei o painel web de configuração e monitoramento.",
+      "Construí agentes de IA com n8n + OpenAI."
+    ],
+    "results": [
+      "~2.600 usuários no app IoT.",
+      "+150% de faturamento.",
+      "-30% no tempo de espera com os agentes de IA."
+    ],
+    "stack": [
+      "React Native",
+      "IoT",
+      "n8n",
+      "OpenAI"
+    ]
   },
   {
-    "id": 2,
-    "title": "Intelbras",
-    "description": "Atuei no desenvolvimento da interface web embarcada para controle de roteadores Intelbras — distribuição de banda, Wi-Fi e conectividade. A melhoria chegou a mais de 1.300 dispositivos.",
+    "id": 6,
+    "title": "MoneyPag",
+    "description": "Atuei no app mobile da MoneyPag, fintech de conta digital e pagamentos do Nordeste com mais de 10 mil usuários. Participei de fluxos de transferências, recargas, pagamentos e integração com cartão Elo — incluindo o cartão sem número impresso, com dados acessíveis só pelo app. Liderei 4 desenvolvedores juniores (2019–2020) e migrei um serviço de PHP/Laravel para Node.js.",
     "images": [
-      "https://i.ytimg.com/vi/vQiBfxDbWVI/maxresdefault.jpg",
-      "/intelbras1.png",
-      "/intelbras2.png",
-      "/intelbras3.png"
+      "/moneypag-app.jpg",
+      "/moneypag-press-card.jpg",
+      "/moneypag-elo-launch.jpg",
+      "/moneypag-conta-digital.jpg",
+      "/moneypag-card.jpg"
     ],
-    "videos": [
-      "https://www.youtube.com/watch?v=vQiBfxDbWVI",
-      "https://www.youtube.com/watch?v=A3gUETqQGrw"
-    ],
+    "videos": [],
     "links": {
-      "website": "https://www.intelbras.com/pt-br",
-      "playStore": null,
-      "appleStore": null
-    }
+      "website": "https://www.instagram.com/moneypag/"
+    },
+    "challenge": "Entregar fluxos de pagamento seguros numa fintech de conta digital, em ambiente de alta exigência regulatória.",
+    "actions": [
+      "Participei dos fluxos de transferências, recargas, pagamentos e cartão Elo.",
+      "Liderei 4 desenvolvedores juniores (2019–2020).",
+      "Migrei um serviço de PHP/Laravel para Node.js."
+    ],
+    "results": [
+      "App usado por mais de 10 mil usuários.",
+      "Serviço migrado para Node.js."
+    ],
+    "stack": [
+      "Node.js",
+      "PHP/Laravel"
+    ]
   },
   {
     "id": 3,
@@ -62,21 +174,6 @@
     }
   },
   {
-    "id": 4,
-    "title": "Prodgius",
-    "description": "Desenvolvi a plataforma multi-empresa do zero — estoque, PDV, Kanban de projetos, equipes, compliance e relatórios. Atuei full-stack com React, Node.js e MongoDB, com layout mobile-first e desktop.",
-    "images": [
-      "/prodgius-hub-landing.png",
-      "/prodgius-planning.png",
-      "/prodgius-kanban-board.png"
-    ],
-    "videos": [],
-    "links": {
-      "website": "https://prodgius.com.br/",
-      "app": "https://manager.prodgius.com.br/"
-    }
-  },
-  {
     "id": 5,
     "title": "SESI · Pagamentos Cielo",
     "description": "Desenvolvi o aplicativo mobile de pagamentos do SESI, com integração à maquineta Cielo. O fluxo cobre seleção de títulos, processamento de crédito ou débito na maquineta, confirmação da transação e exibição de recibo — com feedback visual para quem opera no balcão.",
@@ -95,33 +192,18 @@
     }
   },
   {
-    "id": 6,
-    "title": "MoneyPag",
-    "description": "Atuei como desenvolvedor no app mobile da MoneyPag, fintech de conta digital e pagamentos do Nordeste. Participei de fluxos de transferências, recargas, pagamentos e integração com cartão Elo — incluindo o cartão sem número impresso, com dados acessíveis só pelo app. Foco em segurança, UX de transações financeiras e entrega em ambiente de alta exigência regulatória.",
+    "id": 4,
+    "title": "Prodgius",
+    "description": "Desenvolvi a plataforma multi-empresa do zero — estoque, PDV, Kanban de projetos, equipes, compliance e relatórios. Atuei full-stack com React, Node.js e MongoDB, com layout mobile-first e desktop.",
     "images": [
-      "/moneypag-app.jpg",
-      "/moneypag-press-card.jpg",
-      "/moneypag-elo-launch.jpg",
-      "/moneypag-conta-digital.jpg",
-      "/moneypag-card.jpg"
+      "/prodgius-hub-landing.png",
+      "/prodgius-planning.png",
+      "/prodgius-kanban-board.png"
     ],
     "videos": [],
     "links": {
-      "website": "https://www.instagram.com/moneypag/"
-    }
-  },
-  {
-    "id": 7,
-    "title": "Magazine Luiza · E-commerce",
-    "description": "Atuo no e-commerce da Magazine Luiza (Tecla T/Magalu), com foco em performance, acessibilidade e SEO em Next.js. Entre as entregas, participei do desenvolvimento de um gerador de templates de componentes que ajudou o time a publicar páginas dinâmicas com mais agilidade — impactando mais de 500 telas. Também contribuo com componentes de marketplace e filtros de busca por produto, priorizando escalabilidade e performance nas funcionalidades críticas da plataforma.",
-    "images": [
-      "/magalu-site-home.png",
-      "/magalu-site-home-live.png",
-      "/magalu-site-product.png"
-    ],
-    "videos": [],
-    "links": {
-      "website": "https://www.magazineluiza.com.br/"
+      "website": "https://prodgius.com.br/",
+      "app": "https://manager.prodgius.com.br/"
     }
   },
   {

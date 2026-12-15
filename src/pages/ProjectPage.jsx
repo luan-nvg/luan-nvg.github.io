@@ -63,23 +63,6 @@ function renderVideoPreview(url) {
   )
 }
 
-function renderVideo(url, autoplay = false) {
-  if (url.includes("youtube.com") || url.includes("youtu.be") || url.includes("youtube.")) {
-    return autoplay ? renderVideoEmbed(url, true) : renderVideoPreview(url)
-  }
-  if (url.includes("linkedin.com")) {
-    return (
-      <iframe
-        src={url}
-        frameBorder="0"
-        allowFullScreen
-        title="Publicação incorporada"
-      />
-    )
-  }
-  return <video src={url} controls autoPlay />
-}
-
 export default function ProjectPage() {
   const { id } = useParams()
   const project = projectsData.find((item) => item.id === Number(id))
@@ -101,6 +84,13 @@ export default function ProjectPage() {
     )
   }
 
+  const caseSteps = [
+    { title: "Desafio", content: project.challenge },
+    { title: "O que fiz", content: project.actions },
+    { title: "Resultado", content: project.results },
+    { title: "Stack", content: project.stack, chips: true }
+  ].filter(({ content }) => (Array.isArray(content) ? content.length > 0 : Boolean(content)))
+
   const openMedia = (url, type) => {
     setModalContent(url)
     setIsVideo(type === "video")
@@ -119,6 +109,34 @@ export default function ProjectPage() {
           <S.Title>{project.title}</S.Title>
           <S.Description>{project.description}</S.Description>
         </S.Header>
+
+        {caseSteps.length > 0 && (
+          <S.CaseGrid>
+            {caseSteps.map((step, index) => (
+              <S.CaseStep key={step.title}>
+                <S.CaseStepTitle>
+                  <span>{index + 1}</span>
+                  {step.title}
+                </S.CaseStepTitle>
+                {!Array.isArray(step.content) ? (
+                  <S.CaseText>{step.content}</S.CaseText>
+                ) : step.chips ? (
+                  <S.CaseChips>
+                    {step.content.map((item) => (
+                      <S.CaseChip key={item}>{item}</S.CaseChip>
+                    ))}
+                  </S.CaseChips>
+                ) : (
+                  <S.CaseList>
+                    {step.content.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </S.CaseList>
+                )}
+              </S.CaseStep>
+            ))}
+          </S.CaseGrid>
+        )}
 
         {project.images.length > 0 && (
           <S.Block>
