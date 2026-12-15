@@ -2,7 +2,7 @@ import styled from "styled-components"
 import { Link } from "react-router-dom"
 import { theme } from "../../styles/theme"
 
-const { colors, fonts, layout, radius } = theme
+const { colors, fonts, gradient, layout, shadow } = theme
 
 export const Root = styled.div`
   min-height: 100vh;
@@ -17,8 +17,8 @@ export const Nav = styled.header`
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(247, 246, 242, 0.94);
-  backdrop-filter: blur(16px);
+  background: ${colors.navBg};
+  backdrop-filter: blur(18px) saturate(140%);
   border-bottom: 1px solid ${colors.border};
 `
 
@@ -34,11 +34,24 @@ export const NavInner = styled.div`
 `
 
 export const Brand = styled(Link)`
-  font-size: 1rem;
-  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: ${fonts.display};
+  font-size: 1.05rem;
+  font-weight: 700;
   color: ${colors.dark};
   text-decoration: none;
   letter-spacing: -0.02em;
+
+  &::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: ${gradient.accent};
+    box-shadow: 0 0 14px ${colors.accent};
+  }
 
   &:hover {
     color: ${colors.accent};
@@ -48,7 +61,11 @@ export const Brand = styled(Link)`
 export const NavLinks = styled.nav`
   display: flex;
   align-items: center;
-  gap: 1.75rem;
+  gap: 1.5rem;
+
+  @media (max-width: 960px) {
+    gap: 1rem;
+  }
 
   @media (max-width: 768px) {
     display: none;
@@ -67,13 +84,28 @@ export const NavLink = styled(Link)`
   }
 `
 
+export const NavExternal = styled.a`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: ${colors.muted};
+  text-decoration: none;
+  transition: color 0.2s;
+
+  &:hover {
+    color: ${colors.dark};
+  }
+`
+
 export const NavCta = styled.a`
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
   padding: 0.55rem 1.1rem;
-  border-radius: ${radius.sm};
-  background: ${colors.accent};
+  border-radius: 999px;
+  background: ${gradient.accent};
   color: #fff;
   font-size: 0.88rem;
   font-weight: 600;
@@ -81,8 +113,38 @@ export const NavCta = styled.a`
   transition: background 0.2s, box-shadow 0.2s;
 
   &:hover {
-    background: ${colors.accentHover};
-    box-shadow: 0 4px 16px rgba(0, 102, 204, 0.28);
+    box-shadow: ${shadow.glow};
+  }
+`
+
+export const ThemeButton = styled.button`
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid ${colors.border};
+  background: ${colors.tint};
+  color: ${colors.dark};
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.3s, color 0.2s;
+
+  &:hover {
+    border-color: ${colors.accentBorder};
+    color: ${colors.accent};
+    transform: rotate(-15deg);
+  }
+`
+
+export const MobileActions = styled.div`
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+
+  @media (max-width: 768px) {
+    display: flex;
   }
 `
 
@@ -108,6 +170,7 @@ export const MenuButton = styled.button`
 
   @media (max-width: 768px) {
     display: flex;
+    align-items: center;
   }
 `
 
@@ -132,14 +195,22 @@ export const MobileLink = styled(Link)`
   border-bottom: 1px solid ${colors.border};
 `
 
+export const MobileExternal = styled.a`
+  padding: 0.75rem 0;
+  color: ${colors.dark};
+  text-decoration: none;
+  font-weight: 500;
+  border-bottom: 1px solid ${colors.border};
+`
+
 export const MobileCta = styled.a`
   margin-top: 0.75rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 0.75rem 1rem;
-  border-radius: ${radius.sm};
-  background: ${colors.accent};
+  border-radius: 999px;
+  background: ${gradient.accent};
   color: #fff;
   font-weight: 600;
   text-decoration: none;
@@ -151,8 +222,8 @@ export const Main = styled.main`
 
 export const Footer = styled.footer`
   border-top: 1px solid ${colors.border};
-  background: ${colors.surface};
-  padding: 1.5rem;
+  background: ${colors.bg};
+  padding: 1.75rem 1.5rem;
 `
 
 export const FooterInner = styled.div`

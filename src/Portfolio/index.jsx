@@ -1,8 +1,20 @@
 import { useEffect, useState } from "react"
 import { AnimatePresence } from "framer-motion"
-import { FaEnvelope, FaWhatsapp, FaLinkedin, FaArrowRight } from "react-icons/fa"
+import {
+  FaEnvelope,
+  FaWhatsapp,
+  FaLinkedin,
+  FaGithub,
+  FaArrowRight,
+  FaArrowDown,
+  FaGraduationCap,
+  FaRobot,
+  FaUsers,
+  FaFileDownload
+} from "react-icons/fa"
 import * as S from "./styles"
 import { asset } from "../asset"
+import { RESUME_FILENAME, RESUME_URL } from "../resume"
 
 const SKILLS = [
   "React",
@@ -12,20 +24,115 @@ const SKILLS = [
   "MongoDB",
   "Next.js",
   "IoT",
-  "APIs REST"
+  "APIs REST",
+  "IA (OpenAI, n8n)"
+]
+
+const COMPANIES = [
+  "Magazine Luiza",
+  "Banco do Brasil",
+  "Capgemini",
+  "Intelbras",
+  "Redgtech",
+  "MoneyPag",
+  "Banco Original"
+]
+
+const STATS = [
+  { value: "10+", label: "anos construindo produtos" },
+  { value: "20,3 mi", label: "usuários no app do BB (fim de 2021)" },
+  { value: "+500", label: "telas com o gerador de templates na Magalu" },
+  { value: "1.335", label: "dispositivos Intelbras com a interface" }
+]
+
+const HIGHLIGHTS = [
+  {
+    icon: <FaGraduationCap />,
+    title: "Pós em IA nos Negócios",
+    text: "Concluída na Unifacs, 360 h."
+  },
+  {
+    icon: <FaRobot />,
+    title: "Agentes de IA",
+    text: "Agentes com n8n + OpenAI na Redgtech: -30% no tempo de espera."
+  },
+  {
+    icon: <FaUsers />,
+    title: "Liderança",
+    text: "Liderei 4 devs juniores na MoneyPag (2019–2020)."
+  }
 ]
 
 const PROJECTS = [
   {
     title: "Magazine Luiza · E-commerce",
+    tag: "E-commerce · Next.js",
     description:
-      "Contribuo no e-commerce com Next.js — performance, SEO e ferramenta de templates que acelera a publicação de páginas pelo time.",
+      "Contribuo no e-commerce com Next.js — performance, SEO e um gerador de templates de componentes que já impactou mais de 500 telas.",
+    metrics: ["+500 telas"],
     link: "/project/7",
     imageUrl: "/magalu-site-home-live.png",
     imageFit: "contain"
   },
   {
+    title: "Banco do Brasil",
+    tag: "Banco · React Native",
+    description:
+      "Front-end Sênior via Capgemini: fluxo de boletos DDA no app (React Native), com 20,3 mi de usuários no fim de 2021, e cartões corporativos no Internet Banking (React, Jest).",
+    metrics: ["20,3 mi de usuários no app"],
+    link: "/project/9",
+    imageUrl:
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/16/d5/18/16d518b2-f713-cc1b-4eb4-92b6c8ae829e/10_23_26_BB_PRINCIPAL_iOS69_02.png/392x696bb.jpg",
+    imageFit: "contain"
+  },
+  {
+    title: "Intelbras",
+    tag: "Embarcado · Design system",
+    description:
+      "Atuei na interface web embarcada dos roteadores, presente em 1.335 dispositivos, e no design system do Zeus OS — -40% no tempo de novos projetos.",
+    metrics: ["1.335 dispositivos", "-40% tempo de projeto"],
+    link: "/project/2",
+    imageUrl: "/intelbras-card.png"
+  },
+  {
+    title: "Redgtech Automação",
+    tag: "IoT · IA",
+    description:
+      "App IoT (React Native) com ~2.600 usuários e painel web. +150% de faturamento e agentes de IA com n8n + OpenAI que cortaram 30% do tempo de espera.",
+    metrics: ["~2.600 usuários", "+150% faturamento", "-30% espera"],
+    link: "/project/1",
+    imageUrl: "/redgtech-card.png"
+  },
+  {
+    title: "MoneyPag",
+    tag: "Fintech · Mobile",
+    description:
+      "App da fintech com +10 mil usuários. Liderei 4 devs juniores (2019–2020) e migrei um serviço de PHP/Laravel para Node.js.",
+    metrics: ["+10 mil usuários", "Liderou 4 devs"],
+    link: "/project/6",
+    imageUrl: "/moneypag-app.jpg",
+    imageFit: "contain"
+  },
+  {
+    title: "Thummi",
+    tag: "Saúde · Mobile",
+    description:
+      "Implementei melhorias no monitoramento oncológico remoto: visualização de dados, relatórios e alertas para pacientes e equipes.",
+    link: "/project/3",
+    imageUrl: "/thummi-card.png"
+  },
+  {
+    title: "SESI · Pagamentos Cielo",
+    tag: "Pagamentos · Mobile",
+    description:
+      "Desenvolvi o app de pagamentos do SESI com integração Cielo — fluxo de títulos, confirmação na maquineta e recibo no balcão.",
+    link: "/project/5",
+    imageUrl: "/sesi-maquineta.png",
+    imageFit: "contain"
+  },
+  {
     title: "Prodgius Hub",
+    tag: "SaaS · Full stack",
     description:
       "Desenvolvi o Hub de estoque, PDV, Kanban e gestão operacional. React, Node.js e MongoDB, com layout mobile-first.",
     link: "/project/4",
@@ -34,50 +141,43 @@ const PROJECTS = [
   },
   {
     title: "Coopera · FCG Edu",
+    tag: "Educação · iOS",
     description:
       "Adaptei o site mobile existente para React Native iOS e publiquei na App Store — cadastro e candidatura a vagas entre alunos e empresas de Capim Grosso.",
     link: "/project/8",
     imageUrl: "/coopera-app-home.jpg",
     imageFit: "contain"
-  },
-  {
-    title: "SESI · Pagamentos Cielo",
-    description:
-      "Desenvolvi o app de pagamentos do SESI com integração Cielo — fluxo de títulos, confirmação na maquineta e recibo no balcão.",
-    link: "/project/5",
-    imageUrl: "/sesi-maquineta.png",
-    imageFit: "contain"
-  },
-  {
-    title: "MoneyPag",
-    description:
-      "Atuei no app mobile da fintech — fluxos de pagamento, recargas e integração com cartão Elo.",
-    link: "/project/6",
-    imageUrl: "/moneypag-app.jpg",
-    imageFit: "contain"
-  },
-  {
-    title: "Redgtech Automação",
-    description:
-      "Desenvolvi app híbrido (React Native) e painel web para controle de automação residencial e comercial via IoT.",
-    link: "/project/1",
-    imageUrl: "/redgtech-card.png"
-  },
-  {
-    title: "Intelbras",
-    description:
-      "Atuei na interface web embarcada dos roteadores — banda, Wi-Fi e conectividade em mais de 1.300 dispositivos.",
-    link: "/project/2",
-    imageUrl: "/intelbras-card.png"
-  },
-  {
-    title: "Thummi",
-    description:
-      "Implementei melhorias no monitoramento oncológico remoto: visualização de dados, relatórios e alertas para pacientes e equipes.",
-    link: "/project/3",
-    imageUrl: "/thummi-card.png"
   }
 ]
+
+const CONTACTS = [
+  {
+    icon: <FaWhatsapp />,
+    label: "WhatsApp",
+    value: "(71) 9 8543-9973",
+    href: "https://wa.me/5571985439973"
+  },
+  {
+    icon: <FaLinkedin />,
+    label: "LinkedIn",
+    value: "/in/luanscerqueira",
+    href: "https://www.linkedin.com/in/luanscerqueira/"
+  },
+  {
+    icon: <FaGithub />,
+    label: "GitHub",
+    value: "/luan-nvg",
+    href: "https://github.com/luan-nvg"
+  }
+]
+
+const EMAIL = "luan.dev97@gmail.com"
+
+const reveal = {
+  initial: { opacity: 0, y: 18 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-40px" }
+}
 
 export default function Portfolio() {
   const [showToast, setShowToast] = useState(false)
@@ -91,26 +191,38 @@ export default function Portfolio() {
   }, [])
 
   const copyEmail = async () => {
-    const email = "luan.dev97@gmail.com"
     try {
-      await navigator.clipboard.writeText(email)
+      await navigator.clipboard.writeText(EMAIL)
       setShowToast(true)
       setTimeout(() => setShowToast(false), 2800)
     } catch {
-      window.location.href = `mailto:${email}`
+      window.location.href = `mailto:${EMAIL}`
     }
   }
 
   return (
     <S.Page>
       <S.Hero id="inicio">
-        <S.HeroBg />
-        <S.HeroGrid />
+        <S.HeroBg aria-hidden>
+          <S.Blob $variant="violet" />
+          <S.Blob $variant="cyan" />
+        </S.HeroBg>
+        <S.HeroGrid aria-hidden />
         <S.HeroInner>
           <S.HeroSplit>
-            <S.HeroContent>
-              <S.HeroTag>Desenvolvedor full-stack</S.HeroTag>
-              <S.HeroTitle>Luan Cerqueira</S.HeroTitle>
+            <S.HeroContent
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+            >
+              <S.StatusBadge>
+                <S.StatusDot />
+                Aberto a oportunidades
+              </S.StatusBadge>
+              <S.HeroTag>Desenvolvedor Full Stack Sênior</S.HeroTag>
+              <S.HeroTitle>
+                Luan <S.GradientText>Cerqueira</S.GradientText>
+              </S.HeroTitle>
               <S.HeroSubtitle>
                 Tenho 10 anos construindo produtos web, mobile e IoT. Busco times
                 que valorizam código claro, entrega consistente e produto que
@@ -120,41 +232,82 @@ export default function Portfolio() {
                 <S.PrimaryBtn href="#projetos">
                   Ver projetos <FaArrowRight size={14} />
                 </S.PrimaryBtn>
-                <S.GhostBtn href="#contato">Falar comigo</S.GhostBtn>
+                <S.GhostBtn href={RESUME_URL} download={RESUME_FILENAME}>
+                  <FaFileDownload /> Baixar currículo
+                </S.GhostBtn>
+                <S.IconBtn
+                  href="https://github.com/luan-nvg"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="GitHub"
+                >
+                  <FaGithub />
+                </S.IconBtn>
+                <S.IconBtn
+                  href="https://www.linkedin.com/in/luanscerqueira/"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="LinkedIn"
+                >
+                  <FaLinkedin />
+                </S.IconBtn>
               </S.HeroActions>
-              <S.StatsRow>
-                <S.StatCard>
-                  <S.StatValue>10+</S.StatValue>
-                  <S.StatLabel>anos de experiência</S.StatLabel>
-                </S.StatCard>
-                <S.StatCard>
-                  <S.StatValue>Web</S.StatValue>
-                  <S.StatLabel>React · Node · APIs</S.StatLabel>
-                </S.StatCard>
-                <S.StatCard>
-                  <S.StatValue>Mobile</S.StatValue>
-                  <S.StatLabel>React Native · iOS/Android</S.StatLabel>
-                </S.StatCard>
-                <S.StatCard>
-                  <S.StatValue>IoT</S.StatValue>
-                  <S.StatLabel>automação e integrações</S.StatLabel>
-                </S.StatCard>
-              </S.StatsRow>
             </S.HeroContent>
 
-            <S.HeroVisual>
+            <S.HeroVisual
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.7, delay: 0.1 }}
+            >
               <S.HeroPhotoFrame>
                 <S.HeroPhoto src={asset("/my-photo.png")} alt="Luan Cerqueira" />
               </S.HeroPhotoFrame>
+              <S.FloatingChip $pos="top">
+                <strong>React · React Native</strong>
+                <span>Node.js · Next.js</span>
+              </S.FloatingChip>
+              <S.FloatingChip $pos="bottom">
+                <strong>IA aplicada</strong>
+                <span>n8n + OpenAI</span>
+              </S.FloatingChip>
             </S.HeroVisual>
           </S.HeroSplit>
+
+          <S.StatsRow>
+            {STATS.map((stat, index) => (
+              <S.StatCard
+                key={stat.label}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.25 + index * 0.08 }}
+              >
+                <S.StatValue>{stat.value}</S.StatValue>
+                <S.StatLabel>{stat.label}</S.StatLabel>
+              </S.StatCard>
+            ))}
+          </S.StatsRow>
+
+          <S.ScrollHint href="#sobre" aria-label="Rolar para Sobre">
+            <FaArrowDown />
+          </S.ScrollHint>
         </S.HeroInner>
       </S.Hero>
 
-      <S.SectionAlt id="sobre">
+      <S.CompanyStrip>
+        <S.CompanyLabel>Já trabalhei em produtos de</S.CompanyLabel>
+        <S.CompanyList>
+          {COMPANIES.map((company) => (
+            <S.CompanyName key={company}>{company}</S.CompanyName>
+          ))}
+        </S.CompanyList>
+      </S.CompanyStrip>
+
+      <S.Section id="sobre">
         <S.SectionInner>
-          <S.SectionHead>
-            <S.SectionTag>Sobre</S.SectionTag>
+          <S.SectionHead {...reveal} transition={{ duration: 0.5 }}>
+            <S.SectionTag>
+              <span>01</span> Sobre
+            </S.SectionTag>
             <S.SectionTitle>Quem sou e como trabalho</S.SectionTitle>
             <S.SectionLead>
               Tenho trajetória em financeiro, varejo, saúde e IoT — gosto de
@@ -162,30 +315,54 @@ export default function Portfolio() {
             </S.SectionLead>
           </S.SectionHead>
 
-          <S.AboutBody>
-            <S.AboutText>
-              Trabalho há mais de 10 anos com React, React Native, Node.js e
-              MongoDB. Atualmente atuo no e-commerce da Magazine Luiza, com
-              Next.js, performance, acessibilidade e SEO. Já integrei squads em
-              projetos para Banco do Brasil, Banco Original e MoneyPag. Na
-              Redgtech Automação, desenvolvi o ecossistema IoT — app mobile,
-              APIs e painel web. Na Prodgius, desenvolvi o Hub de estoque, PDV
-              e gestão operacional, com foco em arquitetura front-end, APIs e
-              experiência mobile-first.
-            </S.AboutText>
-            <S.SkillList>
-              {SKILLS.map((skill) => (
-                <S.SkillChip key={skill}>{skill}</S.SkillChip>
+          <S.AboutGrid>
+            <S.AboutBody {...reveal} transition={{ duration: 0.5 }}>
+              <S.AboutText>
+                Trabalho há mais de 10 anos com React, React Native, Node.js e
+                MongoDB. Atualmente atuo no e-commerce da Magazine Luiza, com
+                Next.js, performance, acessibilidade e SEO. Já integrei squads
+                em projetos para Banco do Brasil, Banco Original e MoneyPag. Na
+                Redgtech Automação, desenvolvi o ecossistema IoT — app mobile,
+                APIs e painel web. Na Prodgius, desenvolvi o Hub de estoque, PDV
+                e gestão operacional, com foco em arquitetura front-end, APIs e
+                experiência mobile-first.
+              </S.AboutText>
+              <S.AboutText>
+                Concluí a pós-graduação em IA nos Negócios (Unifacs, 360 h) e
+                construo agentes de IA com n8n e OpenAI.
+              </S.AboutText>
+              <S.SkillList>
+                {SKILLS.map((skill) => (
+                  <S.SkillChip key={skill}>{skill}</S.SkillChip>
+                ))}
+              </S.SkillList>
+            </S.AboutBody>
+
+            <S.HighlightList>
+              {HIGHLIGHTS.map((item, index) => (
+                <S.HighlightCard
+                  key={item.title}
+                  {...reveal}
+                  transition={{ duration: 0.45, delay: index * 0.08 }}
+                >
+                  <S.HighlightIcon>{item.icon}</S.HighlightIcon>
+                  <div>
+                    <S.HighlightTitle>{item.title}</S.HighlightTitle>
+                    <S.HighlightText>{item.text}</S.HighlightText>
+                  </div>
+                </S.HighlightCard>
               ))}
-            </S.SkillList>
-          </S.AboutBody>
+            </S.HighlightList>
+          </S.AboutGrid>
         </S.SectionInner>
-      </S.SectionAlt>
+      </S.Section>
 
       <S.Section id="projetos">
         <S.SectionInner>
-          <S.SectionHead>
-            <S.SectionTag>Portfólio</S.SectionTag>
+          <S.SectionHead {...reveal} transition={{ duration: 0.5 }}>
+            <S.SectionTag>
+              <span>02</span> Portfólio
+            </S.SectionTag>
             <S.SectionTitle>Experiências profissionais</S.SectionTitle>
             <S.SectionLead>
               Empresas e produtos em que atuei — minha participação incluiu
@@ -198,102 +375,103 @@ export default function Portfolio() {
             {PROJECTS.map((project, index) => (
               <S.ProjectCard
                 key={project.link}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.4, delay: index * 0.08 }}
+                {...reveal}
+                transition={{ duration: 0.45, delay: (index % 3) * 0.08 }}
               >
-                <S.ProjectImageWrap>
-                  <S.ProjectImage
-                    src={asset(project.imageUrl)}
-                    alt={project.title}
-                    $fit={project.imageFit}
-                  />
-                </S.ProjectImageWrap>
-                <S.ProjectBody>
-                  <S.ProjectTitle>{project.title}</S.ProjectTitle>
-                  <S.ProjectDesc>{project.description}</S.ProjectDesc>
-                  <S.ProjectLink to={project.link}>
-                    Ver detalhes <FaArrowRight size={12} />
-                  </S.ProjectLink>
-                </S.ProjectBody>
+                <S.CardLink to={project.link}>
+                  <S.ProjectImageWrap>
+                    <S.ProjectImage
+                      src={asset(project.imageUrl)}
+                      alt={project.title}
+                      $fit={project.imageFit}
+                      loading="lazy"
+                    />
+                    <S.ProjectIndex>{String(index + 1).padStart(2, "0")}</S.ProjectIndex>
+                  </S.ProjectImageWrap>
+                  <S.ProjectBody>
+                    <S.ProjectKicker>{project.tag}</S.ProjectKicker>
+                    <S.ProjectTitle>{project.title}</S.ProjectTitle>
+                    <S.ProjectDesc>{project.description}</S.ProjectDesc>
+                    {project.metrics && (
+                      <S.MetricList>
+                        {project.metrics.map((metric) => (
+                          <S.Metric key={metric}>{metric}</S.Metric>
+                        ))}
+                      </S.MetricList>
+                    )}
+                    <S.ProjectLink>
+                      Ver case <FaArrowRight size={12} />
+                    </S.ProjectLink>
+                  </S.ProjectBody>
+                </S.CardLink>
               </S.ProjectCard>
             ))}
           </S.ProjectGrid>
         </S.SectionInner>
       </S.Section>
 
-      <S.SectionAlt id="contato">
+      <S.Section id="contato">
         <S.SectionInner>
-          <S.SectionHead>
-            <S.SectionTag>Contato</S.SectionTag>
-            <S.SectionTitle>Vamos conversar?</S.SectionTitle>
-            <S.SectionLead>
-              Estou aberto a oportunidades full-stack, front-end ou mobile.
-              Respondo por e-mail, WhatsApp ou LinkedIn.
-            </S.SectionLead>
-          </S.SectionHead>
+          <S.ContactPanel {...reveal} transition={{ duration: 0.5 }}>
+            <S.ContactGlow aria-hidden />
+            <S.ContactHead>
+              <S.SectionTag>
+                <span>03</span> Contato
+              </S.SectionTag>
+              <S.ContactTitle>
+                Vamos construir algo <S.GradientText>juntos?</S.GradientText>
+              </S.ContactTitle>
+              <S.SectionLead>
+                Estou aberto a oportunidades full-stack, front-end ou mobile.
+                Respondo por e-mail, WhatsApp ou LinkedIn. Meu código está no
+                GitHub.
+              </S.SectionLead>
+            </S.ContactHead>
 
-          <S.ContactGrid>
-            <S.ToastWrap>
-              <AnimatePresence>
-                {showToast && (
-                  <S.Toast
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 6 }}
-                  >
-                    E-mail copiado!
-                  </S.Toast>
-                )}
-              </AnimatePresence>
-              <S.ContactCardButton
-                type="button"
-                onClick={copyEmail}
-                whileTap={{ scale: 0.98 }}
-              >
-                <S.ContactIcon>
+            <S.ContactActions>
+              <S.ToastWrap>
+                <AnimatePresence>
+                  {showToast && (
+                    <S.Toast
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 6 }}
+                    >
+                      E-mail copiado!
+                    </S.Toast>
+                  )}
+                </AnimatePresence>
+                <S.EmailButton type="button" onClick={copyEmail} whileTap={{ scale: 0.98 }}>
                   <FaEnvelope />
-                </S.ContactIcon>
-                <S.ContactMeta>
-                  <S.ContactLabel>E-mail</S.ContactLabel>
-                  <S.ContactValue>luan.dev97@gmail.com</S.ContactValue>
-                </S.ContactMeta>
-              </S.ContactCardButton>
-            </S.ToastWrap>
+                  <span>{EMAIL}</span>
+                  <S.EmailHint>copiar</S.EmailHint>
+                </S.EmailButton>
+              </S.ToastWrap>
+              <S.GhostBtn href={RESUME_URL} download={RESUME_FILENAME}>
+                <FaFileDownload /> Baixar currículo
+              </S.GhostBtn>
+            </S.ContactActions>
 
-            <S.ContactCard
-              href="https://wa.me/5571985439973"
-              target="_blank"
-              rel="noreferrer"
-              whileTap={{ scale: 0.98 }}
-            >
-              <S.ContactIcon>
-                <FaWhatsapp />
-              </S.ContactIcon>
-              <S.ContactMeta>
-                <S.ContactLabel>WhatsApp</S.ContactLabel>
-                <S.ContactValue>(71) 9 8543-9973</S.ContactValue>
-              </S.ContactMeta>
-            </S.ContactCard>
-
-            <S.ContactCard
-              href="https://www.linkedin.com/in/luanscerqueira/"
-              target="_blank"
-              rel="noreferrer"
-              whileTap={{ scale: 0.98 }}
-            >
-              <S.ContactIcon>
-                <FaLinkedin />
-              </S.ContactIcon>
-              <S.ContactMeta>
-                <S.ContactLabel>LinkedIn</S.ContactLabel>
-                <S.ContactValue>/in/luanscerqueira</S.ContactValue>
-              </S.ContactMeta>
-            </S.ContactCard>
-          </S.ContactGrid>
+            <S.ContactGrid>
+              {CONTACTS.map((contact) => (
+                <S.ContactCard
+                  key={contact.label}
+                  href={contact.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  whileTap={{ scale: 0.98 }}
+                >
+                  <S.ContactIcon>{contact.icon}</S.ContactIcon>
+                  <S.ContactMeta>
+                    <S.ContactLabel>{contact.label}</S.ContactLabel>
+                    <S.ContactValue>{contact.value}</S.ContactValue>
+                  </S.ContactMeta>
+                </S.ContactCard>
+              ))}
+            </S.ContactGrid>
+          </S.ContactPanel>
         </S.SectionInner>
-      </S.SectionAlt>
+      </S.Section>
     </S.Page>
   )
 }

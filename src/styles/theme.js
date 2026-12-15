@@ -1,31 +1,54 @@
+// Colors are CSS variables so the light/dark theme switches without re-rendering.
+// Values live in src/index.css under :root[data-theme="light" | "dark"].
 export const theme = {
   fonts: {
-    body: "'Inter', system-ui, -apple-system, sans-serif"
+    body: "'Inter', system-ui, -apple-system, sans-serif",
+    display: "'Space Grotesk', 'Inter', system-ui, sans-serif"
   },
   colors: {
-    bg: "#f7f6f2",
-    surface: "#ffffff",
-    dark: "#1d1f2a",
-    accent: "#0066cc",
-    accentHover: "#0055ad",
-    accentLight: "#e6f0fa",
-    muted: "#647089",
-    border: "#d9e1e2",
-    success: "#0d9f6e"
+    bg: "var(--bg)",
+    surface: "var(--surface)",
+    surfaceAlt: "var(--surface-alt)",
+    dark: "var(--text)",
+    accent: "var(--accent)",
+    accentHover: "var(--accent-hover)",
+    accentLight: "var(--accent-soft)",
+    accentBorder: "var(--accent-border)",
+    accentText: "var(--accent-text)",
+    cyan: "var(--cyan)",
+    muted: "var(--muted)",
+    border: "var(--border)",
+    borderStrong: "var(--border-strong)",
+    success: "#10b981",
+    successText: "var(--success-text)",
+    glass: "var(--glass)",
+    glassStrong: "var(--glass-strong)",
+    tint: "var(--tint)",
+    tintStrong: "var(--tint-strong)",
+    navBg: "var(--nav-bg)",
+    company: "var(--company)",
+    gridLine: "var(--grid-line)",
+    blobViolet: "var(--blob-violet)",
+    blobCyan: "var(--blob-cyan)"
+  },
+  gradient: {
+    accent: "var(--grad-accent)",
+    text: "var(--grad-text)"
   },
   radius: {
-    sm: "8px",
-    md: "12px",
-    lg: "16px",
-    xl: "24px"
+    sm: "10px",
+    md: "14px",
+    lg: "20px",
+    xl: "28px"
   },
   shadow: {
-    card: "0 4px 24px rgba(29, 31, 42, 0.06)",
-    cardHover: "0 12px 40px rgba(0, 102, 204, 0.12)",
-    nav: "0 1px 0 var(--border)"
+    card: "var(--shadow-card)",
+    cardHover: "var(--shadow-card-hover)",
+    glow: "var(--shadow-glow)",
+    glowStrong: "var(--shadow-glow-strong)"
   },
   layout: {
-    maxWidth: "1120px",
-    navHeight: "68px"
+    maxWidth: "1160px",
+    navHeight: "72px"
   }
 }

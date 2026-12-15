@@ -2,10 +2,14 @@ import styled from "styled-components"
 import { Link } from "react-router-dom"
 import { theme } from "../styles/theme"
 
-const { colors, layout, radius, shadow } = theme
+const { colors, fonts, gradient, layout, radius, shadow } = theme
 
 export const Page = styled.div`
-  padding: 2rem 1.5rem 4rem;
+  position: relative;
+  padding: 2rem 1.5rem 5rem;
+  background:
+    radial-gradient(ellipse 60% 40% at 85% 0%, ${colors.blobViolet}, transparent 70%),
+    radial-gradient(ellipse 40% 30% at 0% 20%, ${colors.blobCyan}, transparent 70%);
 
   @media (max-width: 768px) {
     padding: 1.5rem 1.25rem 3rem;
@@ -34,26 +38,31 @@ export const BackLink = styled(Link)`
 `
 
 export const Header = styled.header`
-  margin-bottom: 2.5rem;
-  max-width: 42rem;
+  margin-bottom: 2.75rem;
+  max-width: 46rem;
 `
 
 export const Tag = styled.span`
   display: inline-block;
-  margin-bottom: 0.75rem;
-  padding: 0.3rem 0.75rem;
+  margin-bottom: 1rem;
+  padding: 0.35rem 0.85rem;
   border-radius: 999px;
   background: ${colors.accentLight};
-  color: ${colors.accent};
-  font-size: 0.78rem;
+  border: 1px solid ${colors.accentBorder};
+  color: ${colors.accentText};
+  font-size: 0.75rem;
   font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 `
 
 export const Title = styled.h1`
-  margin: 0 0 1rem;
-  font-size: clamp(1.85rem, 4vw, 2.5rem);
+  margin: 0 0 1.1rem;
+  font-family: ${fonts.display};
+  font-size: clamp(2.2rem, 5.5vw, 3.6rem);
   font-weight: 700;
-  letter-spacing: -0.02em;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
   color: ${colors.dark};
 `
 
@@ -62,6 +71,84 @@ export const Description = styled.p`
   font-size: 1.05rem;
   line-height: 1.7;
   color: ${colors.muted};
+`
+
+export const CaseGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+`
+
+export const CaseStep = styled.section`
+  padding: 1.4rem 1.5rem;
+  border-radius: ${radius.lg};
+  background: ${colors.surface};
+  box-shadow: ${shadow.card};
+  border: 1px solid ${colors.border};
+  transition: border-color 0.25s;
+
+  &:hover {
+    border-color: ${colors.accentBorder};
+  }
+`
+
+export const CaseStepTitle = styled.h2`
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.85rem;
+  font-family: ${fonts.display};
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: ${colors.dark};
+
+  span {
+    display: inline-grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 999px;
+    background: ${gradient.accent};
+    color: #fff;
+    font-size: 0.8rem;
+    box-shadow: ${shadow.glow};
+  }
+`
+
+export const CaseText = styled.p`
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: ${colors.muted};
+`
+
+export const CaseList = styled.ul`
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: ${colors.muted};
+
+  li + li {
+    margin-top: 0.35rem;
+  }
+`
+
+export const CaseChips = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+`
+
+export const CaseChip = styled.span`
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: ${colors.accentLight};
+  border: 1px solid ${colors.accentBorder};
+  color: ${colors.accentText};
+  font-size: 0.82rem;
+  font-weight: 600;
 `
 
 export const Block = styled.section`
@@ -75,7 +162,8 @@ export const Block = styled.section`
 
 export const BlockTitle = styled.h2`
   margin: 0 0 1.25rem;
-  font-size: 1rem;
+  font-family: ${fonts.display};
+  font-size: 1.1rem;
   font-weight: 600;
   color: ${colors.dark};
 `
@@ -91,7 +179,7 @@ export const ImageItem = styled.button`
   padding: 0.5rem;
   border: 1px solid ${colors.border};
   border-radius: ${radius.md};
-  background: #eef2f6;
+  background: ${colors.surfaceAlt};
   overflow: hidden;
   cursor: pointer;
   display: flex;
@@ -110,7 +198,7 @@ export const ImageItem = styled.button`
 
   &:hover {
     transform: translateY(-2px);
-    border-color: rgba(0, 102, 204, 0.35);
+    border-color: ${colors.accentBorder};
     box-shadow: ${shadow.card};
   }
 `
@@ -128,7 +216,7 @@ export const MediaItem = styled.button`
 
   &:hover {
     transform: translateY(-2px);
-    border-color: rgba(0, 102, 204, 0.35);
+    border-color: ${colors.accentBorder};
     box-shadow: ${shadow.card};
   }
 `
@@ -168,17 +256,17 @@ export const ActionBtn = styled.a`
   align-items: center;
   gap: 0.45rem;
   padding: 0.75rem 1.2rem;
-  border-radius: ${radius.sm};
-  background: ${colors.accent};
+  border-radius: 999px;
+  background: ${gradient.accent};
   color: #fff;
   font-weight: 600;
   font-size: 0.92rem;
   text-decoration: none;
-  transition: background 0.2s, box-shadow 0.2s;
+  transition: transform 0.2s, box-shadow 0.2s;
 
   &:hover {
-    background: ${colors.accentHover};
-    box-shadow: 0 6px 20px rgba(0, 102, 204, 0.22);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px ${colors.accentBorder};
   }
 `
 
@@ -186,9 +274,9 @@ export const ActionGhost = styled.a`
   display: inline-flex;
   align-items: center;
   padding: 0.75rem 1.2rem;
-  border-radius: ${radius.sm};
-  border: 1px solid ${colors.border};
-  background: ${colors.surface};
+  border-radius: 999px;
+  border: 1px solid ${colors.borderStrong};
+  background: ${colors.tint};
   color: ${colors.dark};
   font-weight: 600;
   font-size: 0.92rem;
@@ -209,7 +297,7 @@ export const Modal = styled.div`
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
-  background: rgba(29, 31, 42, 0.88);
+  background: rgba(5, 6, 12, 0.9);
   backdrop-filter: blur(4px);
 `
 
