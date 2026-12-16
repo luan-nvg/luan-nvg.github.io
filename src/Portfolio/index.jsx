@@ -28,6 +28,9 @@ const SKILLS = [
   "IoT",
   "LLMs (OpenAI, Claude)",
   "Agentes de IA",
+  "Python",
+  "LangChain",
+  "RAG",
   "n8n"
 ]
 
@@ -79,7 +82,7 @@ const HIGHLIGHTS = [
   {
     icon: <FaRobot />,
     title: "Agentes de IA",
-    text: "Agentes com LLMs (OpenAI) na Redgtech, orquestrados no n8n: -30% no tempo de espera."
+    text: "Agentes com LLMs na Redgtech (-30% no tempo de espera) e a Giu, multiagente em Python, LangChain e RAG no WhatsApp."
   },
   {
     icon: <FaUsers />,
@@ -127,6 +130,16 @@ const PROJECTS = [
     metrics: ["~2.600 usuários", "+150% faturamento", "-30% espera"],
     link: "/project/1",
     imageUrl: "/redgtech-card.png"
+  },
+  {
+    title: "Giu · Agente de IA no WhatsApp",
+    tag: "IA · Python · RAG",
+    description:
+      "MVP para o escritório Noemille Mota Advocacia: agentes em Python e LangChain, com RAG, que atendem em áudio, agendam a consulta e enviam o link de pagamento.",
+    metrics: ["Multiagentes", "Vídeo do fluxo"],
+    link: "/project/10",
+    imageUrl: "/giu-card.jpg",
+    imageFit: "contain"
   },
   {
     title: "MoneyPag",

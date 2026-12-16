@@ -226,10 +226,12 @@ export const VideoPreview = styled.div`
   width: 100%;
   height: 100%;
 
-  img {
+  img,
+  video {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
   }
 `
 

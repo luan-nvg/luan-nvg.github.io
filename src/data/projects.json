@@ -125,6 +125,36 @@
     ]
   },
   {
+    "id": 10,
+    "title": "Giu · Agente de IA no WhatsApp",
+    "description": "Desenvolvi pela Prodgius o MVP da Giu, agente de IA no WhatsApp do escritório Noemille Mota Advocacia. Ela atende o cliente com respostas em áudio, agenda a consulta, envia o link de pagamento e guarda documentos na nuvem. Vários agentes conversam entre si para achar a melhor resposta.",
+    "images": [
+      "/giu-card.jpg"
+    ],
+    "videos": [
+      "/giu-agente-ia.mp4"
+    ],
+    "links": {},
+    "challenge": "Um escritório de advocacia precisava atender, agendar consultas e receber documentos pelo WhatsApp sem depender de alguém respondendo o tempo todo.",
+    "actions": [
+      "Construí agentes de IA em Python com LangChain que conversam entre si para resolver o pedido do cliente.",
+      "Usei RAG para o agente responder com base nas informações do escritório.",
+      "Integrei agendamento on-line, link de pagamento (Mercado Pago) e armazenamento de documentos na nuvem."
+    ],
+    "results": [
+      "Atendimento, agendamento e pagamento da consulta feitos na mesma conversa do WhatsApp.",
+      "MVP construído junto com o escritório Noemille Mota Advocacia."
+    ],
+    "stack": [
+      "Python",
+      "LangChain",
+      "RAG",
+      "LLMs",
+      "WhatsApp",
+      "Multiagentes"
+    ]
+  },
+  {
     "id": 6,
     "title": "MoneyPag",
     "description": "Atuei no app mobile da MoneyPag, fintech de conta digital e pagamentos do Nordeste com mais de 10 mil usuários. Participei de fluxos de transferências, recargas, pagamentos e integração com cartão Elo — incluindo o cartão sem número impresso, com dados acessíveis só pelo app. Liderei 4 desenvolvedores juniores (2019–2020) e migrei um serviço de PHP/Laravel para Node.js.",

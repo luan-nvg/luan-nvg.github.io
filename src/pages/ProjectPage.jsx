@@ -22,11 +22,24 @@ function isYoutubeShort(url) {
   return url.includes("shorts/")
 }
 
+// Local vertical videos (screen recordings) stored in public/
+function isLocalVideo(url) {
+  return /\.mp4$/i.test(url)
+}
+
+function isVertical(url) {
+  return isYoutubeShort(url) || isLocalVideo(url)
+}
+
 function youtubeThumbnail(videoId) {
   return `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`
 }
 
 function renderVideoEmbed(url, autoplay = false) {
+  if (isLocalVideo(url)) {
+    return <video src={asset(url)} controls autoPlay={autoplay} playsInline />
+  }
+
   const videoId = getYoutubeId(url)
   if (!videoId) return null
 
@@ -52,6 +65,15 @@ function renderVideoEmbed(url, autoplay = false) {
 }
 
 function renderVideoPreview(url) {
+  if (isLocalVideo(url)) {
+    return (
+      <S.VideoPreview $short>
+        <video src={`${asset(url)}#t=30`} muted playsInline preload="metadata" />
+        <S.PlayBadge aria-hidden>▶</S.PlayBadge>
+      </S.VideoPreview>
+    )
+  }
+
   const videoId = getYoutubeId(url)
   if (!videoId) return null
 
@@ -163,7 +185,7 @@ export default function ProjectPage() {
                 <S.MediaItem
                   key={videoUrl}
                   type="button"
-                  $short={isYoutubeShort(videoUrl)}
+                  $short={isVertical(videoUrl)}
                   onClick={() => openMedia(videoUrl, "video")}
                 >
                   {renderVideoPreview(videoUrl)}
