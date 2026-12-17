@@ -224,7 +224,21 @@
     ],
     "links": {
       "website": "https://youtube.com/shorts/j7FdqEut_YQ"
-    }
+    },
+    "actions": [
+      "Sou responsável pelo ciclo de entrega do app: publicação na loja da Cielo.",
+      "Mando atualizações OTA pelo Stallion, por fora da loja, com liberação gradual por terminal.",
+      "Monitoro erros e pagamentos com o Sentry e investigo os casos com agentes de IA via MCP."
+    ],
+    "stack": [
+      "Expo",
+      "React Native",
+      "TypeScript",
+      "Sentry",
+      "Stallion",
+      "MCP",
+      "Cielo LIO"
+    ]
   },
   {
     "id": 4,
