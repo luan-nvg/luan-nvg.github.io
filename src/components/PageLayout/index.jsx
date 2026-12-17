@@ -35,6 +35,18 @@ export default function PageLayout() {
 
   const closeMenu = () => setMenuOpen(false)
 
+  // O Link do React Router só troca a URL: não rola até a seção.
+  // Na home, fecha o menu e rola depois que o painel some (senão a página "pula").
+  const goToSection = (event, sectionId) => {
+    closeMenu()
+    if (!isHome) return
+    event.preventDefault()
+    window.history.pushState(null, "", `#${sectionId}`)
+    requestAnimationFrame(() => {
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth", block: "start" })
+    })
+  }
+
   return (
     <S.Root>
       <S.Nav>
@@ -45,7 +57,11 @@ export default function PageLayout() {
 
           <S.NavLinks>
             {NAV_ITEMS.map((item) => (
-              <S.NavLink key={item.id} to={navHref(item.id)} onClick={closeMenu}>
+              <S.NavLink
+                key={item.id}
+                to={navHref(item.id)}
+                onClick={(event) => goToSection(event, item.id)}
+              >
                 {item.label}
               </S.NavLink>
             ))}
@@ -90,7 +106,11 @@ export default function PageLayout() {
         {menuOpen && (
           <S.MobilePanel>
             {NAV_ITEMS.map((item) => (
-              <S.MobileLink key={item.id} to={navHref(item.id)} onClick={closeMenu}>
+              <S.MobileLink
+                key={item.id}
+                to={navHref(item.id)}
+                onClick={(event) => goToSection(event, item.id)}
+              >
                 {item.label}
               </S.MobileLink>
             ))}

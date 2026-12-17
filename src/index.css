@@ -75,6 +75,11 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Header fixo no topo (72px): o título da seção não fica escondido atrás dele */
+section[id] {
+  scroll-margin-top: 80px;
+}
+
 body {
   margin: 0;
   min-width: 320px;
