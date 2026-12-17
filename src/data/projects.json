@@ -126,32 +126,37 @@
   },
   {
     "id": 10,
-    "title": "Giu · Agente de IA no WhatsApp",
-    "description": "Desenvolvi pela Prodgius o MVP da Giu, agente de IA no WhatsApp do escritório Noemille Mota Advocacia. Ela atende o cliente com respostas em áudio, agenda a consulta, envia o link de pagamento e guarda documentos na nuvem. Vários agentes conversam entre si para achar a melhor resposta.",
+    "title": "Noemille Mota Advocacia · Ecossistema de IA",
+    "description": "Construí pela Prodgius um ecossistema de IA com 7 agentes que trabalham sozinhos: secretária virtual, atendimento no WhatsApp, prospecção no CRM, robô de conteúdo para Instagram e TikTok (texto e voz), leitora de documentos, arquiteta de casas em 3D e assistente do sistema. A Giu é a assistente virtual que o escritório Noemille Mota Advocacia usa no WhatsApp: atende o cliente com respostas em áudio, agenda a consulta, envia o link de pagamento e guarda documentos na nuvem.",
     "images": [
+      "/ecossistema-ia.png",
       "/giu-card.jpg"
     ],
     "videos": [
       "/giu-agente-ia.mp4"
     ],
     "links": {},
-    "challenge": "Um escritório de advocacia precisava atender, agendar consultas e receber documentos pelo WhatsApp sem depender de alguém respondendo o tempo todo.",
+    "challenge": "O escritório precisava atender, agendar consultas e receber documentos pelo WhatsApp sem alguém respondendo o tempo todo. Para isso, cada tarefa repetitiva virou um agente de IA, todos ligados à mesma plataforma.",
     "actions": [
-      "Construí agentes de IA em Python com LangChain que conversam entre si para resolver o pedido do cliente.",
-      "Usei RAG para o agente responder com base nas informações do escritório.",
-      "Integrei agendamento on-line, link de pagamento (Mercado Pago) e armazenamento de documentos na nuvem."
+      "Desenhei o ecossistema: 7 agentes com papéis separados, um painel que mostra o que cada IA faz, o modelo que usa e quantas vezes trabalhou no mês.",
+      "Construí a Giu, a assistente virtual do escritório, com agentes em Python e LangChain que conversam entre si para resolver o pedido do cliente.",
+      "Usei RAG para os agentes responderem com base nas informações do escritório.",
+      "Coloquei as chaves no servidor com rodízio entre provedores: quando uma acaba, a próxima entra, e cada agente pode trocar de provedor e de modelo.",
+      "Integrei agendamento on-line, link de pagamento (Mercado Pago), áudio no WhatsApp e armazenamento de documentos na nuvem."
     ],
     "results": [
+      "7 agentes de IA em produção, com cerca de 280 chamadas por mês no painel (dezembro de 2026).",
       "Atendimento, agendamento e pagamento da consulta feitos na mesma conversa do WhatsApp.",
-      "MVP construído junto com o escritório Noemille Mota Advocacia."
+      "A Giu nasceu como MVP junto com o escritório Noemille Mota Advocacia."
     ],
     "stack": [
       "Python",
       "LangChain",
       "RAG",
-      "LLMs",
+      "LLMs (Gemini, OpenAI)",
+      "Multiagentes",
       "WhatsApp",
-      "Multiagentes"
+      "Texto para voz"
     ]
   },
   {

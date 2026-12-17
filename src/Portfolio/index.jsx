@@ -17,6 +17,14 @@ import { asset } from "../asset"
 import { RESUME_FILENAME, RESUME_URL } from "../resume"
 
 const SKILLS = [
+  "Agentes de IA",
+  "Multiagentes",
+  "Python",
+  "LangChain",
+  "RAG",
+  "LLMs (Gemini, OpenAI, Claude)",
+  "n8n",
+  "Google Cloud",
   "React",
   "React Native",
   "Next.js",
@@ -25,13 +33,7 @@ const SKILLS = [
   "MongoDB",
   "Docker",
   "APIs REST",
-  "IoT",
-  "LLMs (OpenAI, Claude)",
-  "Agentes de IA",
-  "Python",
-  "LangChain",
-  "RAG",
-  "n8n"
+  "IoT"
 ]
 
 const COMPANIES = [
@@ -67,22 +69,27 @@ const CAREER = [
 ]
 
 const STATS = [
+  { value: "7", label: "agentes de IA em produção no meu ecossistema" },
   { value: "10+", label: "anos construindo produtos" },
   { value: "20,3 mi", label: "usuários no app do BB (fim de 2021)" },
-  { value: "+500", label: "telas com o gerador de templates na Magalu" },
-  { value: "1.335", label: "dispositivos Intelbras com a interface" }
+  { value: "-30%", label: "no tempo de espera com agentes de IA na Redgtech" }
 ]
 
 const HIGHLIGHTS = [
   {
-    icon: <FaGraduationCap />,
-    title: "Pós em IA nos Negócios",
-    text: "Concluída na Unifacs, 360 h."
+    icon: <FaRobot />,
+    title: "Ecossistema de IA",
+    text: "7 agentes em produção: secretária virtual, WhatsApp, CRM, conteúdo para redes, leitura de documentos, casa em 3D e suporte. A Giu atende o escritório Noemille Mota Advocacia."
   },
   {
     icon: <FaRobot />,
-    title: "Agentes de IA",
-    text: "Agentes com LLMs na Redgtech (-30% no tempo de espera) e a Giu, multiagente em Python, LangChain e RAG no WhatsApp."
+    title: "Agentes com resultado",
+    text: "Na Redgtech, agentes com n8n e OpenAI cortaram 30% do tempo de espera. Uso Python, LangChain, RAG e rodízio entre provedores de LLM."
+  },
+  {
+    icon: <FaGraduationCap />,
+    title: "Pós em IA nos Negócios",
+    text: "Concluída na Unifacs, 360 h. No dia a dia uso Claude Code, Gemini, Antigravity e Codex."
   },
   {
     icon: <FaUsers />,
@@ -92,6 +99,16 @@ const HIGHLIGHTS = [
 ]
 
 const PROJECTS = [
+  {
+    title: "Noemille Mota Advocacia · Ecossistema de IA",
+    tag: "IA · Multiagentes · Python",
+    description:
+      "Ecossistema com 7 agentes de IA que trabalham sozinhos. A Giu é a assistente virtual do escritório no WhatsApp: atende em áudio, agenda a consulta e envia o link de pagamento.",
+    metrics: ["7 agentes em produção", "~280 chamadas/mês", "Vídeo do fluxo"],
+    link: "/project/10",
+    imageUrl: "/ecossistema-ia.png",
+    imageFit: "contain"
+  },
   {
     title: "Magazine Luiza · E-commerce",
     tag: "E-commerce · Next.js",
@@ -130,16 +147,6 @@ const PROJECTS = [
     metrics: ["~2.600 usuários", "+150% faturamento", "-30% espera"],
     link: "/project/1",
     imageUrl: "/redgtech-card.png"
-  },
-  {
-    title: "Giu · Agente de IA no WhatsApp",
-    tag: "IA · Python · RAG",
-    description:
-      "MVP para o escritório Noemille Mota Advocacia: agentes em Python e LangChain, com RAG, que atendem em áudio, agendam a consulta e enviam o link de pagamento.",
-    metrics: ["Multiagentes", "Vídeo do fluxo"],
-    link: "/project/10",
-    imageUrl: "/giu-card.jpg",
-    imageFit: "contain"
   },
   {
     title: "MoneyPag",
@@ -257,14 +264,14 @@ export default function Portfolio() {
                 <S.StatusDot />
                 Aberto a oportunidades
               </S.StatusBadge>
-              <S.HeroTag>Desenvolvedor Full Stack Sênior</S.HeroTag>
+              <S.HeroTag>Engenheiro de IA · Desenvolvedor Full Stack Sênior</S.HeroTag>
               <S.HeroTitle>
                 Luan <S.GradientText>Cerqueira</S.GradientText>
               </S.HeroTitle>
               <S.HeroSubtitle>
-                Tenho 10 anos construindo produtos web, mobile e IoT. Busco times
-                que valorizam código claro, entrega consistente e produto que
-                funciona no dia a dia do usuário.
+                Construo agentes de IA que trabalham sozinhos, com Python,
+                LangChain e RAG, sobre 10 anos de produtos web, mobile e IoT.
+                Hoje mantenho um ecossistema com 7 agentes em produção.
               </S.HeroSubtitle>
               <S.HeroActions>
                 <S.PrimaryBtn href="#projetos">
@@ -301,12 +308,12 @@ export default function Portfolio() {
                 <S.HeroPhoto src={asset("/my-photo.png")} alt="Luan Cerqueira" />
               </S.HeroPhotoFrame>
               <S.FloatingChip $pos="top">
-                <strong>React · React Native</strong>
-                <span>Node.js · Next.js</span>
+                <strong>Engenheiro de IA</strong>
+                <span>Agentes · RAG · LangChain</span>
               </S.FloatingChip>
               <S.FloatingChip $pos="bottom">
-                <strong>IA aplicada</strong>
-                <span>LLMs · agentes de IA</span>
+                <strong>Full Stack Sênior</strong>
+                <span>React · Node.js · Next.js</span>
               </S.FloatingChip>
             </S.HeroVisual>
           </S.HeroSplit>
@@ -348,25 +355,24 @@ export default function Portfolio() {
             </S.SectionTag>
             <S.SectionTitle>Quem sou e como trabalho</S.SectionTitle>
             <S.SectionLead>
-              Tenho trajetória em financeiro, varejo, saúde e IoT — gosto de
-              ficar próximo do produto e do time.
+              Engenharia de IA em cima de uma base sólida de produto: financeiro,
+              varejo, saúde e IoT.
             </S.SectionLead>
           </S.SectionHead>
 
           <S.AboutGrid>
             <S.AboutBody {...reveal} transition={{ duration: 0.5 }}>
               <S.AboutText>
-                Sou Desenvolvedor Full Stack Sênior há 10 anos, com foco em
-                React, React Native, Node.js e MongoDB. Construo produtos web,
-                mobile e IoT — de e-commerce de grande porte a apps financeiros
-                usados por milhões de pessoas.
+                Sou Engenheiro de IA e Desenvolvedor Full Stack Sênior. Construo
+                agentes de IA com Python, LangChain e RAG, e mantenho um
+                ecossistema com 7 agentes em produção — entre eles a Giu,
+                assistente virtual do escritório Noemille Mota Advocacia.
               </S.AboutText>
               <S.AboutText>
-                Também desenvolvi o ecossistema IoT da Redgtech (app, APIs e
-                painel web), o Hub de gestão da Prodgius e atuei em projetos
-                para o Banco Original. Concluí a pós em IA nos Negócios
-                (Unifacs, 360 h) e construo agentes de IA com LLMs (OpenAI e
-                Claude).
+                Antes da IA, foram 10 anos com React, React Native, Node.js e
+                MongoDB: e-commerce da Magalu, app do Banco do Brasil usado por
+                milhões de pessoas, ecossistema IoT da Redgtech e o Hub da
+                Prodgius. Concluí a pós em IA nos Negócios (Unifacs, 360 h).
               </S.AboutText>
 
               <S.Timeline>
@@ -479,7 +485,7 @@ export default function Portfolio() {
                 Vamos construir algo <S.GradientText>juntos?</S.GradientText>
               </S.ContactTitle>
               <S.SectionLead>
-                Estou aberto a oportunidades full-stack, front-end ou mobile.
+                Estou aberto a oportunidades em engenharia de IA e full-stack.
                 Respondo por e-mail, WhatsApp ou LinkedIn. Meu código está no
                 GitHub.
               </S.SectionLead>
