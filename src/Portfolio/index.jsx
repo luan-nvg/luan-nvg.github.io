@@ -170,7 +170,7 @@ const PROJECTS = [
     title: "SESI · Pagamentos Cielo",
     tag: "Pagamentos · Mobile",
     description:
-      "Desenvolvi o app de pagamentos do SESI na Cielo LIO e cuido da entrega: loja da Cielo, OTA pelo Stallion e Sentry com IA via MCP.",
+      "Criei do zero o app de pagamentos do SESI na Cielo LIO, com publicação na loja da Cielo, OTA pelo Stallion e Sentry com IA via MCP.",
     link: "/project/5",
     imageUrl: "/sesi-maquineta.png",
     imageFit: "contain"

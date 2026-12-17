@@ -211,7 +211,7 @@
   {
     "id": 5,
     "title": "SESI · Pagamentos Cielo",
-    "description": "Desenvolvi o aplicativo mobile de pagamentos do SESI, com integração à maquineta Cielo. O fluxo cobre seleção de títulos, processamento de crédito ou débito na maquineta, confirmação da transação e exibição de recibo — com feedback visual para quem opera no balcão.",
+    "description": "Criei do zero o aplicativo mobile de pagamentos do SESI, com integração à maquineta Cielo. O fluxo cobre seleção de títulos, processamento de crédito ou débito na maquineta, confirmação da transação e exibição de recibo — com feedback visual para quem opera no balcão.",
     "images": [
       "/sesi-identidade.png",
       "/sesi-titulos.png",
@@ -226,9 +226,9 @@
       "website": "https://youtube.com/shorts/j7FdqEut_YQ"
     },
     "actions": [
-      "Sou responsável pelo ciclo de entrega do app: publicação na loja da Cielo.",
-      "Mando atualizações OTA pelo Stallion, por fora da loja, com liberação gradual por terminal.",
-      "Monitoro erros e pagamentos com o Sentry e investigo os casos com agentes de IA via MCP."
+      "Criei o app do zero, da arquitetura à integração com a maquineta Cielo LIO.",
+      "Publiquei o app na loja da Cielo e enviei atualizações OTA pelo Stallion, por fora da loja, com liberação gradual por terminal.",
+      "Monitorei erros e pagamentos com o Sentry e investiguei os casos com agentes de IA via MCP."
     ],
     "stack": [
       "Expo",
